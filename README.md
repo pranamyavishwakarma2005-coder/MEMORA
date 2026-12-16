@@ -1,97 +1,119 @@
 # MEMORA
+### Your business remembers everything.
 
-**Adaptable Business Memory & Management Platform for Small-Scale Businesses Across India**
+MEMORA is an AI-assisted business memory and management platform designed to help Indian small-scale businesses organize customer information, business records, tasks, and important follow-ups.
 
-MEMORA is a modular SaaS application designed to support diverse small-scale businesses—such as tailoring shops, kirana stores, mobile repair shops, salons, jewellery stores, printing shops, bakeries, garages, and service providers—using shared core workflows paired with configurable business-specific fields.
+Small businesses often manage their operations through handwritten notes, phone calls, WhatsApp conversations, and personal memory. MEMORA aims to bring this scattered information together into one organized platform.
 
----
+## Vision
 
-## Current Status: Checkpoint 0 — Project Foundation
+Build a flexible business management platform that adapts to different types of Indian small businesses instead of being restricted to one industry.
 
-This stage establishes the clean frontend architecture without premature backend coupling, hardcoded industry logic, or dashboard feature bloat.
+### Target Business Categories
+- Tailoring and clothing shops
+- Kirana and general stores
+- Repair and service shops
+- Salons and beauty businesses
+- Retail shops
+- Other small-scale businesses
 
-### Included in Checkpoint 0
+## Planned Features
 
-- **React 19 + TypeScript** setup with strict compiler checks
-- **Vite** build tooling with `@tailwindcss/vite` plugin integration
-- **Tailwind CSS v4** configured via `src/index.css`
-- **React Router** (`react-router-dom`) centralized routing with nested layouts and 404 handling
-- **Lucide React** icon integration
-- **Scalable folder architecture** ready for incremental checkpoints
-- **Secret-safe `.gitignore`** excluding `node_modules`, `dist`, and `.env` files
+- **Customer Memory:** Maintain customer profiles and interaction history.
+- **Business Records:** Organize orders, services, and transactions.
+- **Smart Reminders:** Track pending work, deadlines, and follow-ups.
+- **AI-Assisted Memory:** Convert everyday business notes into structured information.
+- **Natural Language Search:** Find business information using everyday language.
+- **Business Dashboard:** View important activities and pending tasks.
 
----
+*These features are planned and will be implemented progressively.*
 
-## Tech Stack
+## Technology Stack
 
-| Layer | Technology |
-| --- | --- |
-| UI Library | React 19 |
-| Language | TypeScript |
-| Build Tool | Vite |
-| Styling | Tailwind CSS v4 |
-| Routing | React Router |
-| Icons | Lucide React |
-| Linting | Oxlint |
-| Planned Backend | Supabase & PostgreSQL *(later checkpoints)* |
-| Planned Hosting | Cloudflare Pages *(later checkpoints)* |
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Lucide React
 
----
+### Planned Backend and Infrastructure
+- Supabase
+- PostgreSQL
+- Supabase Authentication
+- Cloudflare Pages
 
-## Project Structure
+## Current Development Status
 
-```text
-src/
-├── assets/          # Static images, logos, and local media assets
-├── components/
-│   ├── common/      # Reusable UI primitives (Card, Badge, etc.)
-│   └── layout/      # Structural UI components (Navbar, Footer)
-├── config/          # Application metadata and configuration constants
-├── hooks/           # Custom React hooks (future checkpoints)
-├── layouts/         # Page shell layouts wrapping routed views
-├── pages/           # Top-level route views (HomePage, WorkspacePage, NotFoundPage)
-├── routes/          # Centralized React Router configuration
-├── services/        # External API / persistence services (future checkpoints)
-├── types/           # Shared TypeScript interfaces and domain contracts
-├── utils/           # Pure helper functions (future checkpoints)
-├── App.tsx          # Root component rendering AppRoutes
-├── index.css        # Tailwind CSS entry and theme tokens
-└── main.tsx         # Application entry point mounting React to #root
-```
+**Phase 1: Project Foundation**
 
----
+The initial React + TypeScript + Vite project has been created and pushed to GitHub.
 
-## Getting Started
+Development is currently focused on establishing the frontend architecture, application structure, routing, and reusable components.
+
+## Running Locally
 
 ### Prerequisites
-
-- Node.js (LTS recommended)
+- Node.js
 - npm
+- Git
 
-### Install Dependencies
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/pranamyavishwakarma2005-coder/MEMORA.git
+```
+
+2. Navigate into the project:
+
+```bash
+cd MEMORA
+```
+
+3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-### Run Development Server
+4. Start the development server:
 
 ```bash
 npm run dev
 ```
 
-### Available Scripts
+5. Open the local URL displayed in your terminal.
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start local Vite development server with HMR |
-| `npm run build` | Type-check (`tsc -b`) and build production bundle into `dist/` |
-| `npm run lint` | Run Oxlint across the codebase |
-| `npm run preview` | Preview the production build locally |
+## Development Roadmap
+
+- [x] Initialize React + TypeScript + Vite
+- [x] Create GitHub repository
+- [ ] Build frontend foundation
+- [ ] Develop business configuration system
+- [ ] Implement customer management
+- [ ] Implement business records
+- [ ] Build business memory engine
+- [ ] Add reminders and search
+- [ ] Integrate Supabase and PostgreSQL
+- [ ] Implement authentication and security
+- [ ] Test and deploy the application
+
+## Development Principles
+
+- Support different types of small businesses.
+- Keep core functionality useful without AI.
+- Protect customer and business information.
+- Require confirmation before saving AI-generated information.
+- Prefer free and open-source tools during development.
+- Build and test incrementally.
+
+## Author
+
+Developed as an independent software project.
 
 ---
 
-## Environment & Security
-
-- Never commit `.env`, `.env.local`, or secret keys to version control.
-- `.gitignore` is configured to ignore `node_modules`, `dist`, and all `.env*` files (while allowing a future `.env.example` template).
+**MEMORA — Your business remembers everything.**
