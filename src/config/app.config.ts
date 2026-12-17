@@ -15,7 +15,7 @@ export const APP_CONFIG = {
   tagline: 'Adaptable Business Memory & Management Platform',
   description:
     'Built for small-scale businesses across India with shared core workflows and configurable business-specific fields.',
-  checkpointLabel: 'Checkpoint 1 · App Shell',
+  checkpointLabel: 'Checkpoint 2 · Business Config',
   workspacePlaceholder: {
     name: 'Your Business Workspace',
     status: 'Category not configured yet',
@@ -66,9 +66,9 @@ export const APP_NAV_ITEMS: readonly NavItem[] = [
     section: 'platform',
   },
   {
-    label: 'Workspace Shell',
+    label: 'Business Workspace',
     to: '/workspace',
-    description: 'Workspace readiness and setup entry point',
+    description: 'Business setup, profile details, and active workspace summary',
     icon: Compass,
     section: 'platform',
   },

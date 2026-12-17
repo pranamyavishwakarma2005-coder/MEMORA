@@ -1,6 +1,7 @@
 import { Layers, Menu, Store } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { APP_CONFIG, APP_NAV_ITEMS } from '../../config/app.config'
+import { useBusinessConfig } from '../../hooks/useBusinessConfig'
 import { Badge } from '../common/Badge'
 
 interface NavbarProps {
@@ -8,14 +9,22 @@ interface NavbarProps {
   onOpenMobileSidebar: () => void
 }
 
-/** Top application header bar displaying mobile menu trigger, current route title, and workspace indicator. */
+/** Top application header bar displaying mobile menu trigger, current route title, and live workspace indicator. */
 export function Navbar({
   mobileSidebarOpen,
   onOpenMobileSidebar,
 }: NavbarProps) {
   const { pathname } = useLocation()
+  const { config } = useBusinessConfig()
+
   const activeRoute = APP_NAV_ITEMS.find((item) => item.to === pathname)
   const pageTitle = activeRoute?.label ?? APP_CONFIG.name
+
+  const isConfigured = Boolean(config && config.metadata.isConfigured)
+  const workspaceLabel =
+    isConfigured && config
+      ? config.profile.businessName
+      : 'Workspace: Unconfigured'
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
@@ -57,10 +66,16 @@ export function Navbar({
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             to="/workspace"
-            className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-purple-200 hover:bg-purple-50/60 hover:text-purple-800 sm:inline-flex"
+            title={workspaceLabel}
+            className={[
+              'hidden items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors sm:inline-flex',
+              isConfigured
+                ? 'border-purple-200 bg-purple-50/70 text-purple-900 hover:bg-purple-100/70'
+                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-purple-200 hover:bg-purple-50/60 hover:text-purple-800',
+            ].join(' ')}
           >
-            <Store className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
-            <span>Workspace: Unconfigured</span>
+            <Store className="h-3.5 w-3.5 shrink-0 text-purple-600" aria-hidden="true" />
+            <span className="max-w-44 truncate">{workspaceLabel}</span>
           </Link>
           <span className="hidden md:inline-flex">
             <Badge variant="purple">{APP_CONFIG.checkpointLabel}</Badge>
