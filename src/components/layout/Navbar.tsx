@@ -1,86 +1,72 @@
-import { useState } from 'react'
-import { Layers, Menu, X } from 'lucide-react'
-import { Link, NavLink } from 'react-router-dom'
-import { APP_CONFIG, PRIMARY_NAV_ITEMS } from '../../config/app.config'
+import { Layers, Menu, Store } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { APP_CONFIG, APP_NAV_ITEMS } from '../../config/app.config'
 import { Badge } from '../common/Badge'
 
-function navLinkClass({ isActive }: { isActive: boolean }): string {
-  return [
-    'rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-    isActive
-      ? 'bg-indigo-50 text-indigo-700'
-      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900',
-  ].join(' ')
+interface NavbarProps {
+  mobileSidebarOpen: boolean
+  onOpenMobileSidebar: () => void
 }
 
-/** Primary application header with responsive navigation. */
-export function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+/** Top application header bar displaying mobile menu trigger, current route title, and workspace indicator. */
+export function Navbar({
+  mobileSidebarOpen,
+  onOpenMobileSidebar,
+}: NavbarProps) {
+  const { pathname } = useLocation()
+  const activeRoute = APP_NAV_ITEMS.find((item) => item.to === pathname)
+  const pageTitle = activeRoute?.label ?? APP_CONFIG.name
 
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur-xs">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-3">
+          <button
+            type="button"
+            onClick={onOpenMobileSidebar}
+            aria-expanded={mobileSidebarOpen}
+            aria-controls="mobile-sidebar"
+            aria-label="Open navigation menu"
+            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600 lg:hidden"
+          >
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          </button>
+
           <Link
             to="/"
-            className="flex items-center gap-2.5 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            className="flex items-center gap-2 text-slate-900 lg:hidden"
+            aria-label="MEMORA Home"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-xs">
-              <Layers className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-lg font-bold tracking-tight">
-              {APP_CONFIG.name}
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-600 text-white">
+              <Layers className="h-4 w-4" aria-hidden="true" />
             </span>
           </Link>
-          <span className="hidden sm:inline-flex">
-            <Badge variant="indigo">{APP_CONFIG.checkpointLabel}</Badge>
-          </span>
+
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-slate-900 sm:text-base">
+              {pageTitle}
+            </p>
+            {activeRoute && (
+              <p className="hidden truncate text-xs text-slate-500 sm:block">
+                {activeRoute.description}
+              </p>
+            )}
+          </div>
         </div>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {PRIMARY_NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} className={navLinkClass}>
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden"
-          aria-expanded={mobileMenuOpen}
-          aria-controls="mobile-primary-nav"
-          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-        >
-          {mobileMenuOpen ? (
-            <X className="h-5 w-5" aria-hidden="true" />
-          ) : (
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          )}
-        </button>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <Link
+            to="/workspace"
+            className="hidden items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:border-purple-200 hover:bg-purple-50/60 hover:text-purple-800 sm:inline-flex"
+          >
+            <Store className="h-3.5 w-3.5 text-purple-600" aria-hidden="true" />
+            <span>Workspace: Unconfigured</span>
+          </Link>
+          <span className="hidden md:inline-flex">
+            <Badge variant="purple">{APP_CONFIG.checkpointLabel}</Badge>
+          </span>
+        </div>
       </div>
-
-      {mobileMenuOpen && (
-        <nav
-          id="mobile-primary-nav"
-          aria-label="Mobile navigation"
-          className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
-        >
-          <div className="flex flex-col gap-1">
-            {PRIMARY_NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={navLinkClass}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
-        </nav>
-      )}
     </header>
   )
 }

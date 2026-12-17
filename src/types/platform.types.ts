@@ -1,12 +1,19 @@
+import type { LucideIcon } from 'lucide-react'
+
 /**
  * Core, industry-agnostic platform types for MEMORA.
  * Shared workflows rely on these primitives while individual business
  * categories supply their own configurable field definitions later.
  */
 
+export type NavSection = 'workspace' | 'platform'
+
 export interface NavItem {
   label: string
   to: string
+  description: string
+  icon: LucideIcon
+  section: NavSection
 }
 
 export type FieldDataType =

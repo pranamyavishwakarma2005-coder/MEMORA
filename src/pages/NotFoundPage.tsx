@@ -12,7 +12,7 @@ export function NotFoundPage() {
       >
         <Link
           to="/"
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+          className="inline-flex items-center gap-2 rounded-lg bg-purple-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-purple-700"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Return to Overview

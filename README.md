@@ -17,6 +17,18 @@ Build a flexible business management platform that adapts to different types of 
 - Retail shops
 - Other small-scale businesses
 
+## Current Status: Checkpoint 1 — Application Shell
+
+Checkpoint 1 establishes the persistent, responsive SaaS application shell on top of the Checkpoint 0 foundation, without connecting a backend, authentication, or hardcoded industry features.
+
+### Included in Checkpoint 1
+
+- **Persistent Application Shell:** MainLayout, responsive Sidebar, top Navbar, WorkspaceIdentity and reusable layout components.
+- **Responsive Navigation:** Desktop sidebar and mobile/tablet navigation.
+- **Routed Destinations:** Overview, Workspace, Dashboard, Customers, Business Records, Reminders, Memory Assistant, Settings and 404 fallback.
+- **Reusable Components:** Cards, badges, page headers and module placeholders.
+- **Frontend Architecture:** Centralized routes, application configuration and shared TypeScript types.
+
 ## Planned Features
 
 - **Customer Memory:** Maintain customer profiles and interaction history.
@@ -25,8 +37,6 @@ Build a flexible business management platform that adapts to different types of 
 - **AI-Assisted Memory:** Convert everyday business notes into structured information.
 - **Natural Language Search:** Find business information using everyday language.
 - **Business Dashboard:** View important activities and pending tasks.
-
-*These features are planned and will be implemented progressively.*
 
 ## Technology Stack
 
@@ -44,13 +54,26 @@ Build a flexible business management platform that adapts to different types of 
 - Supabase Authentication
 - Cloudflare Pages
 
-## Current Development Status
+## Project Structure
 
-**Phase 1: Project Foundation**
-
-The initial React + TypeScript + Vite project has been created and pushed to GitHub.
-
-Development is currently focused on establishing the frontend architecture, application structure, routing, and reusable components.
+```text
+src/
+├── assets/
+├── components/
+│   ├── common/
+│   └── layout/
+├── config/
+├── hooks/
+├── layouts/
+├── pages/
+├── routes/
+├── services/
+├── types/
+├── utils/
+├── App.tsx
+├── index.css
+└── main.tsx
+```
 
 ## Running Locally
 
@@ -91,7 +114,8 @@ npm run dev
 
 - [x] Initialize React + TypeScript + Vite
 - [x] Create GitHub repository
-- [ ] Build frontend foundation
+- [x] Build frontend foundation
+- [x] Build application shell and navigation
 - [ ] Develop business configuration system
 - [ ] Implement customer management
 - [ ] Implement business records

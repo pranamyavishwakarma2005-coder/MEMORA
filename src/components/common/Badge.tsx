@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-type BadgeVariant = 'neutral' | 'indigo' | 'emerald'
+type BadgeVariant = 'neutral' | 'purple' | 'emerald'
 
 interface BadgeProps {
   children: ReactNode
@@ -9,7 +9,7 @@ interface BadgeProps {
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral: 'bg-slate-100 text-slate-700 ring-slate-200',
-  indigo: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
+  purple: 'bg-purple-50 text-purple-700 ring-purple-200',
   emerald: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
 }
 
